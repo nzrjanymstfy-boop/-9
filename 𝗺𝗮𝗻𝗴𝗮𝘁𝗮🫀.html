@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ربات تلگرام - House of Hearts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #74b9ff;
+            --accent: #a29bfe;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --text: #636e72;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #ee5a24 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            opacity: 0.1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .heart-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: var(--dark);
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--light);
+            padding-bottom: 8px;
+        }
+        
+        .section-text {
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--light);
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 25px 0;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0984e3 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #00a085 100%);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #e17055 100%);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, var(--accent) 0%, #6c5ce7 100%);
+        }
+        
+        .btn-full {
+            grid-column: 1 / span 2;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--text);
+            font-size: 14px;
+        }
+        
+        .rewards-list {
+            background: #fff9e6;
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #ffeaa7;
+        }
+        
+        .reward-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #ffeaa7;
+        }
+        
+        .reward-item:last-child {
+            border-bottom: none;
+        }
+        
+        .invite-link {
+            background: #f1f3f4;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            font-family: monospace;
+            word-break: break-all;
+            border: 2px dashed #bdc3c7;
+            direction: ltr;
+        }
+        
+        .leaderboard {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .rank {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .rank-1 { background: gold; color: #333; }
+        .rank-2 { background: silver; }
+        .rank-3 { background: #cd7f32; }
+        
+        .user-info {
+            flex-grow: 1;
+        }
+        
+        .user-name {
+            font-weight: 500;
+        }
+        
+        .user-stats {
+            font-size: 12px;
+            color: var(--text);
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--light);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: 500;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--light);
+            color: var(--text);
+            font-size: 14px;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .telegram-icon {
+            color: #0088cc;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="notification" id="notification">لینک دعوت کپی شد!</div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="heart-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h1>به ربات اختصاصی <span id="group-name">𝗺𝗮𝗻𝗴𝗮𝘁𝗮🫀</span> خوش اومدی!</h1>
+                <p>یه جمع گرم و صمیمیه که کنار هم لحظات خوش می‌سازیم! 💖</p>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    درباره ما
+                </h2>
+                <p class="section-text">
+                    <span id="group-name-text">𝗺𝗮𝗻𝗴𝗮𝘁𝗮🫀</span> یک جامعه آنلاین پرانرژی است که اعضای آن با علایق مشترک در کنار هم جمع شده‌اند. ما به اشتراک‌گذاری لحظات شاد و ایجاد ارتباطات معنادار اعتقاد داریم.
+                </p>
+                
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i>
+                    امکانات ربات
+                </h2>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-bullseye" style="color: var(--primary);"></i>
+                        <span>سیستم امتیازدهی برای دعوت از دوستان</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-crown" style="color: var(--warning);"></i>
+                        <span>امکان ادمین شدن برای کاربران فعال</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line" style="color: var(--success);"></i>
+                        <span>مشاهده آمار زنده و رتبه‌بندی</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-gift" style="color: var(--accent);"></i>
+                        <span>جوایز ویژه برای کاربران برتر</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <a href="https://t.me/House_of_hearts0" class="btn btn-primary btn-full">
+                    <i class="fab fa-telegram"></i>
+                    عضویت در گپ
+                </a>
+                <button class="btn btn-success" onclick="showTab('stats')">
+                    <i class="fas fa-chart-bar"></i>
+                    آمار من
+                </button>
+                <button class="btn btn-warning" onclick="showTab('invite')">
+                    <i class="fas fa-user-plus"></i>
+                    دعوت از دوستان
+                </button>
+                <button class="btn btn-info" onclick="showTab('leaderboard')">
+                    <i class="fas fa-trophy"></i>
+                    جدول رتبه‌بندی
+                </button>
+                <button class="btn btn-primary" onclick="showTab('help')">
+                    <i class="fas fa-info-circle"></i>
+                    راهنما
+                </button>
+            </div>
+            
+            <div class="tab-container">
+                <div class="tabs">
+                    <div class="tab active" onclick="showTab('main')">صفحه اصلی</div>
+                    <div class="tab" onclick="showTab('stats')">آمار من</div>
+                    <div class="tab" onclick="showTab('invite')">دعوت از دوستان</div>
+                </div>
+                
+                <div id="main-tab" class="tab-content active">
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-rocket"></i>
+                            برای شروع
+                        </h2>
+                        <p class="section-text">
+                            برای استفاده از تمامی امکانات ربات، ابتدا در گروه ما عضو شوید و سپس با استفاده از لینک اختصاصی خود، دوستانتان را دعوت کنید تا امتیاز کسب نمایید.
+                        </p>
+                    </div>
+                </div>
+                
+                <div id="stats-tab" class="tab-content">
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-bar"></i>
+                            آمار شخصی شما
+                        </h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number" id="invited-count">۱۲</div>
+                                <div class="stat-label">تعداد دعوت</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="points">۱۲۰</div>
+                                <div class="stat-label">امتیاز شما</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="rank">#۵</div>
+                                <div class="stat-label">رتبه شما</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number" id="level">۲</div>
+                                <div class="stat-label">سطح شما</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="section-title">
+                            <i class="fas fa-gift"></i>
+                            پاداش‌ها
+                        </h3>
+                        
+                        <div class="rewards-list">
+                            <div class="reward-item">
+                                <i class="fas fa-medal" style="color: gold;"></i>
+                                <span>عضویت طلایی (۵ دعوت)</span>
+                            </div>
+                            <div class="reward-item">
+                                <i class="fas fa-gem" style="color: var(--accent);"></i>
+                                <span>دسترسی ویژه (۱۰ دعوت)</span>
+                            </div>
+                            <div class="reward-item">
+                                <i class="fas fa-star" style="color: var(--warning);"></i>
+                                <span>کاندید ادمینی (۱۵ دعوت)</span>
+                            </div>
+                            <div class="reward-item">
+                                <i class="fas fa-crown" style="color: var(--primary);"></i>
+                                <span>ادمین شدن (۲۰ دعوت)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="invite-tab" class="tab-content">
+                    <div class="section">
+                        <h2 class="section-title">
+                            <i class="fas fa-user-plus"></i>
+                            دعوت از دوستان
+                        </h2>
+                        
+                        <p class="section-text">
+                            با دعوت هر دوست، <strong>۱۰ امتیاز</strong> دریافت می‌کنید!
+                        </p>
+                        
+                        <h3 class="section-title">
+                            <i class="fas fa-gift"></i>
+                            جوایز فعلی
+                        </h3>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-medal" style="color: gold;"></i>
+                                <span>۵ دعوت: عضویت طلایی</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-gem" style="color: var(--accent);"></i>
+                                <span>۱۰ دعوت: دسترسی ویژه</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-star" style="color: var(--warning);"></i>
+                                <span>۱۵ دعوت: کاندید ادمینی</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-crown" style="color: var(--primary);"></i>
+                                <span>۲۰ دعوت: ادمین شدن</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="section-title">
+                            <i class="fas fa-link"></i>
+                            لینک دعوت شما
+                        </h3>
+                        
+                        <div class="invite-link" id="invite-link">
+                            https://t.me/HouseOfHeartsBot?start=ref12345
+                        </div>
+                        
+                        <button class="btn btn-primary btn-full" onclick="copyInviteLink()">
+                            <i class="fas fa-copy"></i>
+                            کپی لینک دعوت
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>
+                <i class="fab fa-telegram telegram-icon"></i>
+                برای پشتیبانی با <strong>@House_of_hearts0</strong> در ارتباط باشید
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // نمایش تب‌های مختلف
+        function showTab(tabName) {
+            // مخفی کردن همه تب‌ها
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // غیرفعال کردن همه تب‌ها
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // فعال کردن تب انتخاب شده
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // فعال کردن دکمه تب مربوطه
+            if(tabName === 'main') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+            } else if(tabName === 'stats') {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+            } else if(tabName === 'invite') {
+                document.querySelectorAll('.tab')[2].classList.add('active');
+            }
+        }
+        
+        // کپی لینک دعوت
+        function copyInviteLink() {
+            const inviteLink = document.getElementById('invite-link').textContent;
+            navigator.clipboard.writeText(inviteLink).then(() => {
+                // نمایش اعلان
+                const notification = document.getElementById('notification');
+                notification.style.display = 'block';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 3000);
+            });
+        }
+        
+        // شبیه‌سازی داده‌های کاربر
+        function simulateUserData() {
+            // در یک برنامه واقعی، این داده‌ها از سرور دریافت می‌شوند
+            document.getElementById('invited-count').textContent = Math.floor(Math.random() * 20) + 1;
+            document.getElementById('points').textContent = Math.floor(Math.random() * 200) + 10;
+            document.getElementById('rank').textContent = '#' + (Math.floor(Math.random() * 50) + 1);
+            document.getElementById('level').textContent = Math.floor(Math.random() * 5) + 1;
+        }
+        
+        // بارگذاری اولیه
+        window.onload = function() {
+            simulateUserData();
+        };
+    </script>
+</body>
+</html>
